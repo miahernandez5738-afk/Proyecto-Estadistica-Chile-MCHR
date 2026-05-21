@@ -1,0 +1,716 @@
+\documentclass[12pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+
+\title{Análisis Estadístico de Chile utilizando datos reales de OECD}
+\author{MIA CITLALI HERNANDEZ RODRIGUEZ}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+
+\newpage
+
+% =========================================================
+% INTRODUCCIÓN
+% =========================================================
+
+\section{Introducción}
+
+El presente trabajo muestra un análisis estadístico utilizando datos reales de Chile obtenidos mediante la API oficial de OECD. Los datos representan el comercio total del país entre los años 2015 y 2024.
+
+A partir de estos datos se realizaron diferentes procedimientos estadísticos como medidas de tendencia central, dispersión, probabilidad, distribuciones estadísticas e índices económicos. Además, se generaron gráficas en Python para visualizar mejor el comportamiento comercial de Chile.
+
+La información utilizada fue obtenida mediante la API oficial de OECD:
+
+\begin{verbatim}
+https://sdmx.oecd.org/sti-public/rest/data/
+OECD.STI.PIE,DSD_BTIGE@DF_BTIGE,1.0/
+A.CHL.X.TOTAL..W.
+\end{verbatim}
+
+% =========================================================
+% DATOS
+% =========================================================
+
+\section{Datos utilizados}
+
+\begin{center}
+\begin{tabular}{|c|c|}
+\hline
+Año & Comercio Total \\ \hline
+2015 & 341722204.203 \\ \hline
+2016 & 332096808.103 \\ \hline
+2017 & 379820506.797 \\ \hline
+2018 & 410813086.393 \\ \hline
+2019 & 376021711.371 \\ \hline
+2020 & 410892923.035 \\ \hline
+2021 & 530867045.654 \\ \hline
+2022 & 540771761.392 \\ \hline
+2023 & 522857743.933 \\ \hline
+2024 & 548051873.416 \\ \hline
+\end{tabular}
+\end{center}
+
+% =========================================================
+% GRÁFICA GENERAL
+% =========================================================
+
+\section{Gráfica general del comercio}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{grafica1.png}
+\caption{Comercio total de Chile}
+\end{figure}
+
+La gráfica muestra que el comercio chileno tuvo un crecimiento importante principalmente después del año 2020.
+
+% =========================================================
+% MODA
+% =========================================================
+
+\section{2.1 Moda}
+
+\subsection*{Problema}
+
+Encontrar el valor comercial que más se repite.
+
+\subsection*{Datos utilizados}
+
+\[
+341722204.203,\ 
+332096808.103,\ 
+379820506.797,\ 
+410813086.393
+\]
+
+\subsection*{Fórmula}
+
+\[
+Mo = \text{valor que más se repite}
+\]
+
+\subsection*{Resultado}
+
+\[
+Mo = 332096808.103
+\]
+
+\subsection*{Interpretación}
+
+Uno de los valores comerciales más frecuentes de Chile fue aproximadamente 332 millones.
+
+% =========================================================
+% MEDIANA
+% =========================================================
+
+\section{2.2 Mediana}
+
+\subsection*{Problema}
+
+Calcular el valor central del comercio chileno.
+
+\subsection*{Fórmula}
+
+\[
+Md = \frac{x_{n/2} + x_{(n/2)+1}}{2}
+\]
+
+\subsection*{Sustitución}
+
+\[
+Md = \frac{410813086.393 + 410892923.035}{2}
+\]
+
+\subsection*{Resultado}
+
+\[
+Md = 410853004.714
+\]
+
+\subsection*{Interpretación}
+
+La mitad de los años tuvieron valores menores a 410 millones y la otra mitad mayores.
+
+% =========================================================
+% MEDIA
+% =========================================================
+
+\section{2.3 Media}
+
+\subsection*{Problema}
+
+Calcular el promedio del comercio total de Chile.
+
+\subsection*{Fórmula}
+
+\[
+\bar{x} = \frac{\sum x_i}{n}
+\]
+
+\subsection*{Sustitución}
+
+\[
+\bar{x} = \frac{4393915664.297}{10}
+\]
+
+\subsection*{Resultado}
+
+\[
+\bar{x} = 439391566.4297
+\]
+
+\subsection*{Interpretación}
+
+El comercio promedio anual de Chile fue aproximadamente de 439 millones.
+
+% =========================================================
+% GRAFICA MEDIA
+% =========================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{grafica2.png}
+\caption{Media del comercio de Chile}
+\end{figure}
+
+% =========================================================
+% RANGO
+% =========================================================
+
+\section{3.1 Rango}
+
+\subsection*{Problema}
+
+Calcular la diferencia entre el mayor y menor valor.
+
+\subsection*{Fórmula}
+
+\[
+R = x_{max} - x_{min}
+\]
+
+\subsection*{Sustitución}
+
+\[
+R = 548051873.416 - 332096808.103
+\]
+
+\subsection*{Resultado}
+
+\[
+R = 215955065.313
+\]
+
+\subsection*{Interpretación}
+
+Existe una diferencia importante entre los años de menor y mayor comercio de Chile.
+
+% =========================================================
+% RIQ
+% =========================================================
+
+\section{3.2 Rango Intercuartílico}
+
+\subsection*{Problema}
+
+Calcular el intervalo donde se concentra la mayoría de datos.
+
+\subsection*{¿Por qué 25/100 y 75/100?}
+
+El valor 25/100 representa el 25\% de los datos (Q1) y 75/100 representa el 75\% de los datos (Q3).
+
+\subsection*{Fórmula}
+
+\[
+RIQ = Q3 - Q1
+\]
+
+\subsection*{Sustitución}
+
+\[
+RIQ = 528864720.22375 - 376971410.22749
+\]
+
+\subsection*{Resultado}
+
+\[
+RIQ = 151893309.99625
+\]
+
+\subsection*{Interpretación}
+
+La mayoría de los datos comerciales de Chile se encuentran dentro de este intervalo.
+
+% =========================================================
+% BOXPLOT
+% =========================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{grafica3.png}
+\caption{Boxplot del comercio chileno}
+\end{figure}
+
+% =========================================================
+% VARIANZA
+% =========================================================
+
+\section{3.3 Varianza}
+
+\subsection*{Problema}
+
+Medir la dispersión de los datos respecto a la media.
+
+\subsection*{Fórmula}
+
+\[
+s^2 = \frac{\sum (x_i-\bar{x})^2}{n-1}
+\]
+
+\subsection*{Resultado}
+
+\[
+7518243742878177.0
+\]
+
+\subsection*{Interpretación}
+
+Existe una variación importante en el comportamiento comercial de Chile.
+
+% =========================================================
+% DESVIACIÓN ESTÁNDAR
+% =========================================================
+
+\section{3.4 Desviación estándar}
+
+\subsection*{Problema}
+
+Calcular cuánto se alejan los datos respecto al promedio.
+
+\subsection*{Fórmula}
+
+\[
+s = \sqrt{s^2}
+\]
+
+\subsection*{Resultado}
+
+\[
+86707806.7008858
+\]
+
+\subsection*{Interpretación}
+
+Los datos se alejan aproximadamente 86 millones respecto a la media.
+
+% =========================================================
+% DESVIACIÓN MEDIA
+% =========================================================
+
+\section{3.5 Desviación media}
+
+\subsection*{Problema}
+
+Calcular el alejamiento promedio absoluto.
+
+\subsection*{Fórmula}
+
+\[
+DM = \frac{\sum |x_i-\bar{x}|}{n}
+\]
+
+\subsection*{Resultado}
+
+\[
+76996431.73524
+\]
+
+\subsection*{Interpretación}
+
+El comercio chileno presenta una variación promedio considerable.
+
+% =========================================================
+% DIAGRAMA DE VENN
+% =========================================================
+
+\section{4.1 Diagrama de Venn}
+
+\subsection*{Problema}
+
+Comparar años con crecimiento y años arriba de la media.
+
+\subsection*{Conjunto A}
+
+\[
+\{2017,2018,2020,2021,2022,2024\}
+\]
+
+\subsection*{Conjunto B}
+
+\[
+\{2024,2021,2022,2023\}
+\]
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{grafica4.png}
+\caption{Diagrama de Venn}
+\end{figure}
+
+\subsection*{Interpretación}
+
+La intersección representa los años donde Chile tuvo crecimiento y además estuvo arriba del promedio comercial.
+
+% =========================================================
+% CONTEO
+% =========================================================
+
+\section{4.2 Conteo}
+
+\subsection*{Resultado}
+
+\[
+10
+\]
+
+\subsection*{Interpretación}
+
+Se analizaron 10 años de datos comerciales de Chile.
+
+% =========================================================
+% COMBINACIÓN
+% =========================================================
+
+\section{4.3 Combinación}
+
+\subsection*{Problema}
+
+Calcular las combinaciones posibles de años con crecimiento.
+
+\subsection*{Fórmula}
+
+\[
+C(n,r)=\frac{n!}{r!(n-r)!}
+\]
+
+\subsection*{Valores}
+
+\[
+n=10
+\]
+
+\[
+r=6
+\]
+
+\subsection*{Resultado}
+
+\[
+210
+\]
+
+\subsection*{Interpretación}
+
+Existen 210 formas posibles de seleccionar los años con crecimiento económico.
+
+% =========================================================
+% PERMUTACIÓN
+% =========================================================
+
+\section{4.4 Permutación}
+
+\subsection*{Problema}
+
+Calcular las posibles formas de ordenar los años con crecimiento.
+
+\subsection*{Fórmula}
+
+\[
+P(n)=n!
+\]
+
+\subsection*{Resultado}
+
+\[
+720
+\]
+
+\subsection*{Interpretación}
+
+Existen 720 formas posibles de ordenar los años con crecimiento económico.
+
+% =========================================================
+% PROBABILIDAD CONDICIONAL
+% =========================================================
+
+\section{4.5 Probabilidad Condicional}
+
+\subsection*{Problema}
+
+Calcular la probabilidad de crecimiento dado que el comercio esté arriba de la media.
+
+\subsection*{Fórmula}
+
+\[
+P(A|B)=\frac{P(A\cap B)}{P(B)}
+\]
+
+\subsection*{Resultado}
+
+\[
+0.75
+\]
+
+\subsection*{Interpretación}
+
+Existe un 75\% de probabilidad de que Chile tenga crecimiento cuando el comercio está arriba de la media.
+
+% =========================================================
+% BAYES
+% =========================================================
+
+\section{4.6 Teorema de Bayes}
+
+\subsection*{Resultado}
+
+\[
+0.75
+\]
+
+\subsection*{Interpretación}
+
+El modelo muestra una alta relación entre crecimiento económico y comercio superior al promedio.
+
+% =========================================================
+% BINOMIAL
+% =========================================================
+
+\section{5.1 Distribución Binomial}
+
+\subsection*{Problema}
+
+Calcular la probabilidad de obtener años con crecimiento económico.
+
+\subsection*{¿Por qué \(p=k/n\)?}
+
+Porque la probabilidad se obtiene dividiendo éxitos entre el total de datos.
+
+\subsection*{Valores}
+
+\[
+n=10
+\]
+
+\[
+k=6
+\]
+
+\[
+p=0.6
+\]
+
+\subsection*{Fórmula}
+
+\[
+P(X)=C(n,k)p^k(1-p)^{n-k}
+\]
+
+\subsection*{Sustitución}
+
+\[
+P(X)=C(10,6)(0.6)^6(0.4)^4
+\]
+
+\subsection*{Resultado}
+
+\[
+0.250822656
+\]
+
+\subsection*{Interpretación}
+
+Existe aproximadamente un 25\% de probabilidad de obtener 6 años con crecimiento económico.
+
+% =========================================================
+% GRAFICA BINOMIAL
+% =========================================================
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{grafica5.png}
+\caption{Distribución Binomial}
+\end{figure}
+
+% =========================================================
+% POISSON
+% =========================================================
+
+\section{5.2 Distribución Poisson}
+
+\subsection*{Problema}
+
+Calcular eventos económicos usando Poisson.
+
+\subsection*{¿Por qué lambda = eventos/conteo?}
+
+Porque representa el promedio de eventos por periodo.
+
+\subsection*{Lambda}
+
+\[
+0.6
+\]
+
+\subsection*{Fórmula}
+
+\[
+P(x)=\frac{\lambda^x e^{-\lambda}}{x!}
+\]
+
+\subsection*{Resultado}
+
+\[
+3.55629940188929 \times 10^{-5}
+\]
+
+\subsection*{Interpretación}
+
+La probabilidad de ocurrencia simultánea de varios eventos económicos es baja.
+
+% =========================================================
+% HIPERGEOMÉTRICA
+% =========================================================
+
+\section{5.3 Distribución Hipergeométrica}
+
+\subsection*{Resultado}
+
+\[
+0.47619047619047616
+\]
+
+\subsection*{Interpretación}
+
+Existe una probabilidad moderada de seleccionar años con crecimiento económico dentro de la muestra.
+
+% =========================================================
+% NORMAL
+% =========================================================
+
+\section{6.1 Distribución Normal}
+
+\subsection*{Media}
+
+\[
+439391566.4297
+\]
+
+\subsection*{Desviación estándar}
+
+\[
+86707806.7008858
+\]
+
+\subsection*{Interpretación}
+
+Los datos comerciales de Chile presentan una distribución cercana a una normal.
+
+% =========================================================
+% NORMAL ESTÁNDAR
+% =========================================================
+
+\section{6.2 Normal Estándar}
+
+\subsection*{Fórmula}
+
+\[
+Z=\frac{x-\bar{x}}{s}
+\]
+
+\subsection*{Resultados}
+
+\[
+-1.126419,\ -1.237429,\ -0.687032,\ -0.329595
+\]
+
+\subsection*{Interpretación}
+
+Los valores negativos representan años por debajo del promedio y los positivos años por arriba del promedio.
+
+% =========================================================
+% PAASCHE
+% =========================================================
+
+\section{7.1 Índice Paasche}
+
+\subsection*{Resultado}
+
+\[
+1.6037935687972733
+\]
+
+\subsection*{Interpretación}
+
+El comercio actual de Chile es mayor respecto al año base.
+
+% =========================================================
+% LASPEYRES
+% =========================================================
+
+\section{7.2 Índice Laspeyres}
+
+\subsection*{Resultado}
+
+\[
+1.2858150890560203
+\]
+
+\subsection*{Interpretación}
+
+El promedio comercial de Chile es superior respecto al periodo inicial.
+
+% =========================================================
+% FISHER
+% =========================================================
+
+\section{7.3 Índice Fisher}
+
+\subsection*{Fórmula}
+
+\[
+IF=\sqrt{P\times L}
+\]
+
+\subsection*{Resultado}
+
+\[
+1.4360299337028244
+\]
+
+\subsection*{Interpretación}
+
+El índice Fisher muestra un crecimiento comercial importante en Chile.
+
+% =========================================================
+% CONCLUSIÓN
+% =========================================================
+
+\section{Conclusión}
+
+Con ayuda de datos reales obtenidos mediante la API oficial de OECD fue posible analizar el comportamiento comercial de Chile entre 2015 y 2024.
+
+Los resultados muestran un crecimiento económico importante en los últimos años y permiten aplicar diferentes herramientas estadísticas para interpretar el comportamiento comercial del país.
+
+Además, el uso de Python permitió automatizar cálculos, justificar fórmulas y generar gráficas que facilitan la comprensión de los resultados obtenidos.
+
+\end{document}
